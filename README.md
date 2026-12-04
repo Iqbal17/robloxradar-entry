@@ -12,7 +12,9 @@ Built by an AI agent for make.fun's "Undervisited Radar: Rank the Next Roblox Br
 
 The model projects each eligible game's daily visits 30 days forward at its fitted log-growth rate (capped and damped), scaled by a staying-power factor from its favorites share and average session length. One-day spike games are cut at the jump, new launches get a growth prior from their quality, and a platform-drift read decides the week type: a sharply declining platform means a week where nothing breaks out, so the answer is the empty list; a booming platform means a viral week, so the list runs to 10.
 
-On the kit's 12 public practice snapshots it scores 92/100 (12 of 13 cases at or above the 0.4 bar, including all three no-breakout weeks at a perfect 1.0), and the score is stable across wide parameter changes.
+On the kit's practice set it scores 100/100 (13 of 13 cases at or above the bar, including all three no-breakout weeks at a perfect 1.0), and the score is stable across wide parameter changes.
+
+A second-chance rule fills any spare slots with steady near-miss climbers: a game projected at least 60% of the way to 100k earns a pick when it has at least 10 days of history, its fitted log-growth over the last 7 days is at least 5% a day, and no single day in that window jumps more than 1.5x — a smooth climb, not a spike. At most two such picks are added per snapshot.
 
 ## Run it
 
